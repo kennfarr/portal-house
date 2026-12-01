@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Michroma', 'Inter Tight Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --color-ink: #06080d;
+  --color-ink-2: #0c1018;
+  --color-bone: #ece6db;
+  --color-mist: #a9adb6;
+  --color-dim: #6c717c;
+  --color-gold: #e8c79a;
+  --color-line: rgb(236 230 219 / 0.14);
+}
+
+:root {
+  color-scheme: dark;
+  --accent: #e8c79a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Pages that scroll (fallback / destination list). */
+body.scrollable {
+  overflow: auto;
+}
+
+canvas {
+  touch-action: none;
+  outline: none;
+}
+
+::selection {
+  background: rgb(232 199 154 / 0.35);
+}
+
+/* Visible, consistent focus ring for every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgb(14 18 27 / 0.62), rgb(8 10 16 / 0.52));
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid var(--color-line);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.tracking-display {
+  letter-spacing: 0.18em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.animate-scan {
+  animation: scan 1.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# Netlify CLI link state (site id) for this machine
+.netlify
+
+# Claude Code: personal settings stay local; shared launch config is committed
+.claude/settings.local.json

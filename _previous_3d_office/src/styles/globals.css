@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Modern minimal: clean system sans, black / grey / white */
+  --font-display: 'Inter', 'Segoe UI Variable Display', 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif;
+
+  --color-cream: #ffffff;
+  --color-paper: #ffffff;
+  --color-sand: #ececea;
+  --color-ink: #141414;
+  --color-ink-soft: #6b6b6b;
+  --color-line: #e2e2e0;
+  --color-teal: #141414;
+  --color-coral: #141414;
+
+  --shadow-soft: 0 10px 30px -14px rgb(0 0 0 / 0.22), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+  --shadow-pop: 0 18px 40px -16px rgb(0 0 0 / 0.3), 0 3px 8px -3px rgb(0 0 0 / 0.12);
+}
+
+/* Dark mode: near-black page, charcoal panels, off-white text. Tokens flip so
+   "ink" stays the strong colour and "cream" the text on ink-filled buttons. */
+[data-theme='dark'] {
+  --color-cream: #121315;
+  --color-paper: #1b1c20;
+  --color-sand: #0f1013;
+  --color-ink: #f1f1ef;
+  --color-ink-soft: #9c9ea4;
+  --color-line: #2d2f34;
+  --color-teal: #f1f1ef;
+  --color-coral: #f1f1ef;
+  --shadow-soft: 0 10px 30px -12px rgb(0 0 0 / 0.6), 0 2px 6px -2px rgb(0 0 0 / 0.35);
+  --shadow-pop: 0 18px 40px -14px rgb(0 0 0 / 0.7), 0 3px 8px -3px rgb(0 0 0 / 0.4);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-sand);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .panel {
+    background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid var(--color-line);
+    box-shadow: var(--shadow-soft);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0 0.4em;
+    border-radius: 6px;
+    border: 1.5px solid var(--color-line);
+    border-bottom-width: 3px;
+    background: var(--color-paper);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+}
+
+@keyframes door-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+/* brief veil while the scene repaints in the other theme */
+.theme-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  background: var(--color-sand);
+  animation: theme-veil 0.55s ease-out forwards;
+}
+@keyframes theme-veil {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes loading-slide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,32 @@
+/** Colours sampled from the floor-plan artwork. */
+export const C = {
+  ground: '#c9d5b9',
+  wall: '#7a5c47',
+  line: '#7a5c47',
+  door: '#e9cfa6',
+  doorFront: '#e2c79c',
+  tileLine: '#d9b88d',
+  plankLine: '#d6b489',
+  gymLine: '#9aa39a',
+  wood: '#a97f5d',
+  woodLight: '#c19670',
+  paper: '#f4ead6',
+  sage: '#a9bd94',
+  sageLight: '#bccda9',
+  rug: '#b8c6a2',
+  sky: '#b2cfe2',
+  skyDeep: '#8fb3cc',
+  screen: '#43555e',
+  dark: '#363c3b',
+  metal: '#5d6462',
+  leaf: '#6f9a5c',
+  leafLight: '#8db276',
+  pot: '#a9765a',
+  label: '#f4ede1',
+  labelText: '#5b4230',
+  dashed: '#7f9576',
+  window: '#a9cde3',
+  pink: '#c98ba0',
+} as const;
+
+export const STROKE = 2.5;
